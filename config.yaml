@@ -1,0 +1,24 @@
+# Patterns matched against tool calls to decide visibility vs approval.
+# Each pattern is a Python regex tested against the tool's command/path string.
+# "Paths outside cwd" is enforced automatically by the rules engine.
+
+approval_required:
+  - "^rm\\s"
+  - "\\.env"
+  - "git push --force"
+  - "git push.*--force"
+  - "node_modules.*rm|rm.*node_modules"
+  - "DROP\\s+TABLE"
+  - "DELETE\\s+FROM"
+  - "TRUNCATE"
+
+visibility_only:
+  - ".*"
+
+# Set to true to receive Telegram notifications for non-approval tool calls.
+# When false, only approval-required tools send Telegram messages.
+visibility_notifications: false
+
+settings:
+  approval_timeout_seconds: 300
+  message_max_length: 500
